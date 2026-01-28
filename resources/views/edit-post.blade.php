@@ -1,53 +1,41 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Post</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
+@extends('layouts.app')
 
-<div class="container py-5">
-    <div class="card shadow-sm">
-        <div class="card-header bg-primary text-white">
-            <h3 class="mb-0">Edit Post</h3>
-        </div>
+@section('title', 'Edit Post - ModernBlog')
 
-        <div class="card-body">
-            <form action="/edit-post/{{ $post->id }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                @method('PUT')
+@section('content')
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="d-flex align-items-center mb-4">
+                <a href="{{ route('home') }}" class="btn btn-outline-primary rounded-pill me-3 px-4">
+                    &larr; Cancel
+                </a>
+                <h2 class="fw-bold mb-0">Edit Your Story</h2>
+            </div>
 
-                <div class="mb-3">
-                    <label for="title" class="form-label">Title</label>
-                    <input 
-                        type="text" 
-                        name="title" 
-                        id="title" 
-                        class="form-control" 
-                        value="{{ $post->title }}" 
-                        placeholder="Enter post title"
-                        required>
-                </div>
+            <div class="glass-card p-5">
+                <form action="/edit-post/{{ $post->id }}" method="POST">
+                    @csrf
+                    @method('PUT')
 
-                <div class="mb-3">
-                    <label for="body" class="form-label">Content</label>
-                    <textarea 
-                        name="body" 
-                        id="body" 
-                        class="form-control" 
-                        rows="5" 
-                        placeholder="Write your post..." 
-                        required>{{ $post->body }}</textarea>
-                </div>
+                    <div class="mb-4">
+                        <label for="title" class="form-label small fw-semibold text-muted text-uppercase">Title</label>
+                        <input type="text" name="title" id="title" class="form-control form-control-lg border-0 rounded-3"
+                            value="{{ old('title', $post->title) }}" placeholder="Enter post title" required>
+                        @error('title') <small class="text-danger">{{ $message }}</small> @enderror
+                    </div>
 
-                <div class="d-flex justify-content-between">
-                    <a href="/" class="btn btn-outline-secondary">Cancel</a>
-                    <button type="submit" class="btn btn-success">Save Changes</button>
-                </div>
-            </form>
+                    <div class="mb-5">
+                        <label for="body" class="form-label small fw-semibold text-muted text-uppercase">Content</label>
+                        <textarea name="body" id="body" class="form-control border-0 rounded-3" rows="8"
+                            placeholder="Write your post..." required>{{ old('body', $post->body) }}</textarea>
+                        @error('body') <small class="text-danger">{{ $message }}</small> @enderror
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary px-5 py-3 shadow-sm">Save Changes</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
-</div>
-</body>
-</html>
+@endsection
